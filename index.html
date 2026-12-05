@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushant Meher — Biotechnology & Bioinformatics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#111115',
+            surfaceElevated: '#16161C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0C;
+      --bg-surface: #111115;
+      --bg-elevated: #16161C;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle ambient grid & spotlight texture */
+    .bg-grid-pattern {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08), transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Giant Hero Outlined Watermark */
+    .hero-watermark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+      user-select: none;
+      pointer-events: none;
+      line-height: 0.85;
+    }
+
+    /* Hero portrait dark-editorial grading & vignette */
+    .hero-editorial-photo {
+      object-fit: cover;
+      object-position: center 20%;
+      filter: contrast(1.06) brightness(0.94) saturate(0.92);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .hero-portrait-frame:hover .hero-editorial-photo {
+      transform: scale(1.025);
+      filter: contrast(1.08) brightness(0.97) saturate(0.96);
+    }
+
+    .hero-vignette-overlay {
+      background:
+        radial-gradient(ellipse at 50% 35%, transparent 44%, rgba(10, 10, 12, 0.6) 88%, #0A0A0C 100%),
+        linear-gradient(to top, #0A0A0C 6%, rgba(10, 10, 12, 0.84) 26%, rgba(10, 10, 12, 0.2) 55%, transparent 78%);
+    }
+
+    .badge-editorial-photo {
+      object-fit: cover;
+      object-position: center 22%;
+      filter: contrast(1.04) brightness(0.98);
+    }
+
+    /* Glass card surfaces */
+    .glass-card {
+      background: rgba(17, 17, 21, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* 3D Hanging Lanyard Badge */
+    .lanyard-perspective {
+      perspective: 1100px;
+    }
+
+    .badge-3d-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .badge-sheen {
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        transparent 75%
+      );
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.1deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+
+    .lanyard-sway {
+      transform-origin: top center;
+      animation: gentleSway 6s ease-in-out infinite;
+    }
+
+    .lanyard-sway:hover {
+      animation-play-state: paused;
+    }
+
+    /* Periodic Table Tile Styles */
+    .element-tile {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .element-tile:hover {
+      transform: translateY(-4px) scale(1.03);
+      z-index: 20;
+    }
+
+    .element-tile.dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.7);
+      transform: scale(0.97);
+    }
+
+    .element-tile.active-tile {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 28px -4px var(--tile-glow, rgba(255, 255, 255, 0.28));
+      border-color: var(--tile-border, rgba(255, 255, 255, 0.65)) !important;
+      z-index: 25;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Split-Screen Editorial Timeline Accordion */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-body.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#F4F4F6] bg-grid-pattern selection:bg-white selection:text-obsidian">
+
+  <!-- Floating Top Pill Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      
+      <!-- Left SM Monogram Badge -->
+      <a href="#top" class="pointer-events-auto flex items-center gap-2.5 bg-[#111115]/90 backdrop-blur-xl border border-white/[0.09] px-3 py-1.5 rounded-full hover:border-white/20 transition shrink-0 shadow-lg">
+        <div class="w-8 h-8 rounded-full bg-[#F4F4F6] text-obsidian font-extrabold text-xs tracking-tighter flex items-center justify-center shadow-sm">
+          SM
+        </div>
+        <div class="hidden xl:flex flex-col leading-tight pr-1.5">
+          <span class="text-xs font-bold tracking-tight text-[#F4F4F6]">SUSHANT MEHER</span>
+          <span class="font-mono text-[9px] tracking-[0.14em] text-[#9CA3AF] uppercase">BIOTECHNOLOGY</span>
+        </div>
+      </a>
+
+      <!-- Center Scroll-Spy Pill Links -->
+      <nav aria-label="Primary Navigation" class="pointer-events-auto hidden md:flex items-center gap-1 bg-[#111115]/90 backdrop-blur-xl border border-white/[0.09] p-1.5 rounded-full shadow-xl">
+        <a href="#about" data-nav="about" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">About</a>
+        <a href="#stack" data-nav="stack" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">Stack</a>
+        <a href="#publications" data-nav="publications" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">Publications</a>
+        <a href="#honors" data-nav="honors" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">Honors</a>
+        <a href="#education" data-nav="education" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">Education</a>
+        <a href="#contact" data-nav="contact" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#9CA3AF] hover:text-[#F4F4F6] transition">Contact</a>
+      </nav>
+
+      <!-- Right Status Pill -->
+      <a href="#contact" class="pointer-events-auto flex items-center gap-2 bg-[#111115]/90 backdrop-blur-xl border border-white/[0.09] hover:border-white/25 px-3.5 py-2 rounded-full text-[11px] font-mono text-[#F4F4F6] shadow-lg transition shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>LPU • 2026</span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="top" class="relative">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-[92vh] flex items-center pt-28 pb-16 px-4 sm:px-8 overflow-hidden border-b border-white/[0.09]">
+      
+      <!-- Giant Outlined Watermark -->
+      <div aria-hidden="true" class="hero-watermark absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[21vw] sm:text-[19vw] lg:text-[17.5vw] whitespace-nowrap z-0 select-none">
+        SUSHANT
+      </div>
+
+      <!-- Ambient subtle spotlight -->
+      <div aria-hidden="true" class="absolute top-1/4 right-1/4 w-[420px] h-[420px] bg-indigo-500/[0.07] rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        
+        <!-- Left Display Typography & CTAs -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left">
+          <div class="inline-flex items-center gap-3 mb-5">
+            <span class="w-8 h-[1px] bg-[#6B7280]"></span>
+            <span class="font-mono text-[11px] sm:text-xs tracking-[0.16em] text-[#9CA3AF] uppercase">
+              B.SC. (HONS.) BIOTECHNOLOGY • LOVELY PROFESSIONAL UNIVERSITY
+            </span>
+          </div>
+
+          <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-[#F4F4F6] leading-[0.96] drop-shadow-[0_0_35px_rgba(255,255,255,0.1)]">
+            Sushant <span class="font-serif italic font-normal text-indigo-300">Meher.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-[#9CA3AF] max-w-xl leading-relaxed font-normal">
+            Undergraduate Researcher in <span class="text-[#F4F4F6] font-medium">Bioinformatics, Molecular Biology, Genetics & Drug Discovery</span> — Phagwara, Punjab, India.
+          </p>
+
+          <!-- Action Buttons + One-Click Copy Email Pill -->
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#honors" class="px-6 py-3 rounded-full bg-[#F4F4F6] text-obsidian font-semibold text-sm hover:bg-zinc-200 transition shadow-[0_0_25px_rgba(255,255,255,0.16)] flex items-center gap-2">
+              <span>Explore Milestones</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#stack" class="px-6 py-3 rounded-full bg-[#111115]/90 text-[#F4F4F6] font-medium text-sm border border-white/[0.09] hover:border-white/25 hover:bg-white/[0.05] transition">
+              View Stack
+            </a>
+            <button type="button" data-copy="sushant55155@gmail.com" class="copy-btn px-4 py-3 rounded-full bg-[#16161C]/90 text-[#9CA3AF] hover:text-[#F4F4F6] font-mono text-xs border border-white/[0.09] hover:border-indigo-400/40 transition flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>sushant55155@gmail.com</span>
+              <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Quick CV Highlights Strip -->
+          <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#9CA3AF]">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>NEET-UG 2026: 610 / 720</span>
+            </div>
+            <span class="text-[#6B7280]">•</span>
+            <span>IC-BIOSUSTAIN 2026 PRESENTER</span>
+            <span class="text-[#6B7280]">•</span>
+            <span>BOOK CHAPTER DEC 2026</span>
+          </div>
+        </div>
+
+        <!-- Right Read-Only Hero Portrait Frame -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center relative">
+          <div class="hero-portrait-frame relative w-72 sm:w-80 md:w-[350px] aspect-[4/4.6] rounded-t-[24px] rounded-b-3xl bg-[#111115] border-t border-x border-white/[0.09] overflow-hidden flex items-end justify-center shadow-[0_24px_70px_rgba(0,0,0,0.78)]">
+            
+            <!-- Subtle radial glow behind portrait -->
+            <div class="absolute inset-x-6 top-8 bottom-12 rounded-full bg-gradient-to-b from-indigo-500/15 via-zinc-700/10 to-transparent blur-2xl pointer-events-none"></div>
+
+            <!-- Read-Only Hero Portrait Image (Supports hero.jpg and hero.jpeg) -->
+            <img
+              src="hero.jpg"
+              alt="Sushant Meher"
+              class="hero-editorial-photo w-full h-full"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='hero.jpeg';}"
+            />
+
+            <!-- Multi-Directional Editorial Vignette & Bottom Fade-to-Obsidian Overlay -->
+            <div aria-hidden="true" class="hero-vignette-overlay absolute inset-0 pointer-events-none z-10"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 01 — ABOUT & 3D LANYARD ID BADGE ==================== -->
+    <section id="about" class="reveal-section py-24 sm:py-32 px-4 sm:px-8 border-b border-white/[0.09] relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Section Eyebrow -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-mono text-xs text-indigo-400 font-semibold">01 // ABOUT</span>
+          <span class="w-6 h-[1px] bg-white/15"></span>
+          <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">PROFILE & OBJECTIVE</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Left Column: Narrative & Interactive 4-Domain Focus Selector (5 cols) -->
+          <div class="lg:col-span-5">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F4F4F6] leading-[1.08]">
+              Hi, I'm <span class="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl text-indigo-300">Sushant.</span>
+            </h2>
+
+            <p class="mt-6 text-[#9CA3AF] text-sm sm:text-base leading-relaxed">
+              Dedicated undergraduate student pursuing <span class="text-[#F4F4F6] font-semibold">B.Sc. (Hons.) in Biotechnology</span> at Lovely Professional University (LPU), with a focused academic interest in Bioinformatics, Molecular Biology, Genetics, and Drug Discovery. Equipped with foundational programming skills in Python and R for biological data analysis, conference poster presentation experience, and upcoming scholarly authorship. Actively preparing for <span class="text-[#F4F4F6] font-medium">IIT JAM and GATE</span> with the objective of securing premier national research fellowships and pursuing an M.Sc./M.Tech. in Bioinformatics (IITs/IISc) or a Ph.D. in Molecular Biology and Genetics.
+            </p>
+
+            <!-- Interactive 'WHAT I FOCUS ON' 4-Domain Selector -->
+            <div class="mt-8 glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-[#9CA3AF] uppercase">WHAT I FOCUS ON</span>
+                <span class="font-mono text-[10px] text-indigo-400">04 DOMAINS</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mb-4" id="focusTabs">
+                <button type="button" data-focus="bioinformatics" class="focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#F4F4F6] text-obsidian transition">
+                  Bioinformatics
+                </button>
+                <button type="button" data-focus="molbio" class="focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.04] text-[#9CA3AF] border border-white/[0.09] hover:text-[#F4F4F6] transition">
+                  Molecular Biology
+                </button>
+                <button type="button" data-focus="genetics" class="focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.04] text-[#9CA3AF] border border-white/[0.09] hover:text-[#F4F4F6] transition">
+                  Genetics
+                </button>
+                <button type="button" data-focus="drug" class="focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.04] text-[#9CA3AF] border border-white/[0.09] hover:text-[#F4F4F6] transition">
+                  Drug Discovery
+                </button>
+              </div>
+
+              <!-- Live Focus Card -->
+              <div id="focusContent" class="pt-3.5 border-t border-white/[0.08]">
+                <p class="text-sm text-[#F4F4F6]/90 leading-relaxed">
+                  Certified in Python (Level 1 for Biologists, LPU) and R Programming (Level 1 for Biologists, LPU) for foundational biological data analysis, sequence insights, and computational biology pipelines.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column: Cursor-Reactive 3D Hanging Lanyard Researcher ID Badge (4 cols) -->
+          <div class="lg:col-span-4 flex items-center justify-center">
+            <div class="lanyard-perspective flex flex-col items-center">
+              <div class="lanyard-sway flex flex-col items-center">
+                
+                <!-- Indigo Lanyard Strap -->
+                <div class="w-7 h-20 bg-gradient-to-b from-indigo-950 via-indigo-600 to-indigo-400 rounded-t-sm shadow-inner relative flex items-center justify-center border-x border-indigo-300/20">
+                  <span class="font-mono text-[7px] tracking-widest text-white/75 -rotate-90 whitespace-nowrap">LPU BIOTECH</span>
+                </div>
+
+                <!-- Metallic Clasp & Ring -->
+                <div class="w-9 h-4 rounded-sm bg-gradient-to-r from-zinc-400 via-zinc-100 to-zinc-400 border border-zinc-500 shadow-md -mt-0.5 z-10 flex items-center justify-center">
+                  <div class="w-4 h-1 rounded-full bg-zinc-700"></div>
+                </div>
+                <div class="w-4 h-3 border-2 border-zinc-300 rounded-full -mt-1 z-10"></div>
+
+                <!-- Interactive 3D Tilt ID Card -->
+                <div id="idBadgeCard" class="badge-3d-wrapper relative w-64 rounded-2xl bg-gradient-to-b from-[#16161C] to-[#111115] border border-white/15 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.85)] -mt-1 select-none overflow-hidden">
+                  
+                  <!-- Specular Tilt Sheen -->
+                  <div id="idBadgeSheen" class="badge-sheen absolute inset-0 pointer-events-none z-20 transition-opacity duration-200"></div>
+
+                  <!-- Card Punch Slot -->
+                  <div class="w-12 h-2 rounded-full bg-obsidian border border-white/15 mx-auto mb-3.5"></div>
+
+                  <!-- Header Metadata -->
+                  <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.12em] text-[#9CA3AF] mb-3">
+                    <span>RESEARCHER ID // LPU-BT-2026</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  </div>
+
+                  <!-- Read-Only ID Photo Slot (Supports id.jpg and id.jpeg) -->
+                  <div class="w-full h-44 rounded-xl bg-[#0A0A0C] border border-white/15 overflow-hidden relative mb-3.5 flex items-center justify-center">
+                    <img
+                      src="id.jpg"
+                      alt="Sushant Meher"
+                      class="badge-editorial-photo w-full h-full"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='id.jpeg';}"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#111115]/80 via-transparent to-transparent pointer-events-none"></div>
+                  </div>
+
+                  <!-- Name, Program, Institution & Location -->
+                  <div class="text-left">
+                    <div class="text-base font-extrabold text-[#F4F4F6] tracking-tight leading-tight">SUSHANT MEHER</div>
+                    <div class="font-mono text-[10px] text-indigo-400 mt-0.5">B.Sc. (Hons.) Biotechnology</div>
+                    <div class="font-mono text-[9px] text-[#9CA3AF] mt-0.5">Lovely Professional University</div>
+                    <div class="font-mono text-[9px] text-[#6B7280] mt-0.5">Phagwara, Punjab</div>
+                  </div>
+
+                  <!-- Barcode Footer -->
+                  <div class="mt-3.5 pt-3 border-t border-white/10 flex flex-col items-center">
+                    <svg class="w-full h-7 text-zinc-300 opacity-85" viewBox="0 0 200 28" fill="currentColor">
+                      <rect x="4" y="0" width="3" height="28"/>
+                      <rect x="10" y="0" width="1" height="28"/>
+                      <rect x="15" y="0" width="4" height="28"/>
+                      <rect x="23" y="0" width="2" height="28"/>
+                      <rect x="29" y="0" width="1" height="28"/>
+                      <rect x="34" y="0" width="5" height="28"/>
+                      <rect x="43" y="0" width="2" height="28"/>
+                      <rect x="49" y="0" width="3" height="28"/>
+                      <rect x="56" y="0" width="1" height="28"/>
+                      <rect x="61" y="0" width="4" height="28"/>
+                      <rect x="69" y="0" width="2" height="28"/>
+                      <rect x="75" y="0" width="3" height="28"/>
+                      <rect x="82" y="0" width="1" height="28"/>
+                      <rect x="87" y="0" width="5" height="28"/>
+                      <rect x="96" y="0" width="2" height="28"/>
+                      <rect x="102" y="0" width="3" height="28"/>
+                      <rect x="109" y="0" width="1" height="28"/>
+                      <rect x="114" y="0" width="4" height="28"/>
+                      <rect x="122" y="0" width="2" height="28"/>
+                      <rect x="128" y="0" width="3" height="28"/>
+                      <rect x="135" y="0" width="1" height="28"/>
+                      <rect x="140" y="0" width="5" height="28"/>
+                      <rect x="149" y="0" width="2" height="28"/>
+                      <rect x="155" y="0" width="3" height="28"/>
+                      <rect x="162" y="0" width="1" height="28"/>
+                      <rect x="167" y="0" width="4" height="28"/>
+                      <rect x="175" y="0" width="2" height="28"/>
+                      <rect x="181" y="0" width="3" height="28"/>
+                      <rect x="188" y="0" width="2" height="28"/>
+                      <rect x="193" y="0" width="3" height="28"/>
+                    </svg>
+                    <span class="font-mono text-[8px] tracking-[0.26em] text-[#6B7280] mt-1">LPU-BT-2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Facts Side Column (3 cols) -->
+          <div class="lg:col-span-3 flex flex-col gap-4 text-left">
+            <div class="font-mono text-[10px] tracking-[0.2em] text-[#6B7280] uppercase border-b border-white/[0.09] pb-2">
+              QUICK FACTS
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] text-[#6B7280] uppercase">INSTITUTION</div>
+              <div class="text-sm font-medium text-[#F4F4F6] mt-0.5">Lovely Professional University (LPU)</div>
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] text-[#6B7280] uppercase">LOCATION</div>
+              <div class="text-sm font-medium text-[#F4F4F6] mt-0.5">Phagwara, Punjab, India</div>
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] text-[#6B7280] uppercase">NEET-UG 2026</div>
+              <div class="font-mono text-sm font-semibold text-emerald-400 mt-0.5">610 / 720 Marks</div>
+            </div>
+
+            <div>
+              <div class="font-mono text-[10px] text-[#6B7280] uppercase">TARGET EXAMS</div>
+              <div class="text-sm font-medium text-[#F4F4F6] mt-0.5">IIT JAM & GATE</div>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.09]">
+              <p class="font-serif italic text-base text-[#9CA3AF] leading-snug">
+                “Computational biology and translational life-science research.”
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 — SKILLS: PERIODIC TABLE OF MY STACK ==================== -->
+    <section id="stack" class="reveal-section py-24 sm:py-32 px-4 sm:px-8 border-b border-white/[0.09] relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Header Row -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-xs text-indigo-400 font-semibold">02 // STACK</span>
+              <span class="w-6 h-[1px] bg-white/15"></span>
+              <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">TECHNICAL SKILLS & CERTIFICATIONS</span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F4F4F6] leading-[1.08]">
+              The periodic table of my <span class="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl text-indigo-300">stack.</span>
+            </h2>
+          </div>
+
+          <p class="font-mono text-xs text-[#9CA3AF] max-w-xs leading-relaxed">
+            15 elements across 4 competency & training families. Hover or click any tile to inspect CV credentials & applications.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-2 mb-10">
+          <button type="button" data-category="all" class="cat-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F4F4F6] text-obsidian transition shadow-sm">
+            All <span class="opacity-60 font-mono ml-1">(15)</span>
+          </button>
+          <button type="button" data-category="Programming & Bioinformatics" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#111115] text-[#9CA3AF] border border-white/[0.09] hover:border-sky-400/50 transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            Programming & Bioinformatics <span class="text-[#6B7280] font-mono">3</span>
+          </button>
+          <button type="button" data-category="Core Domain Knowledge" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#111115] text-[#9CA3AF] border border-white/[0.09] hover:border-emerald-400/50 transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Core Domain Knowledge <span class="text-[#6B7280] font-mono">5</span>
+          </button>
+          <button type="button" data-category="Academic & Professional" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#111115] text-[#9CA3AF] border border-white/[0.09] hover:border-amber-400/50 transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Academic & Professional <span class="text-[#6B7280] font-mono">4</span>
+          </button>
+          <button type="button" data-category="Workshops & Platforms" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-[#111115] text-[#9CA3AF] border border-white/[0.09] hover:border-violet-400/50 transition flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+            Workshops & Platforms <span class="text-[#6B7280] font-mono">3</span>
+          </button>
+        </div>
+
+        <!-- Main Periodic Table Grid + Live Element Inspector -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+          
+          <!-- Staggered Periodic Table Container (8 cols on XL) -->
+          <div class="xl:col-span-8 overflow-x-auto pb-2">
+            <div id="periodicTableGrid" class="min-w-[640px] grid grid-cols-7 gap-2.5">
+              <!-- Populated dynamically via JS for authentic periodic-table staggered coordinates -->
+            </div>
+          </div>
+
+          <!-- Live Element Inspector Panel (4 cols on XL) -->
+          <div class="xl:col-span-4 glass-card rounded-3xl p-6 sm:p-7 sticky top-24 border border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+            <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase mb-5">
+              <span>ELEMENT INSPECTOR</span>
+              <span id="inspectorAtomicTag">ATOMIC NO. 01</span>
+            </div>
+
+            <!-- Top Symbol Tile + Title -->
+            <div class="flex items-center gap-5">
+              <div id="inspectorTileBox" class="w-20 h-20 rounded-2xl bg-sky-500/10 border border-sky-400/50 flex flex-col justify-between p-2.5 shadow-[0_0_30px_rgba(56,189,248,0.2)] transition-all">
+                <span id="inspectorNum" class="font-mono text-[10px] text-sky-300">01</span>
+                <span id="inspectorSymbol" class="text-3xl font-extrabold text-[#F4F4F6] tracking-tight leading-none">Py</span>
+              </div>
+
+              <div>
+                <span id="inspectorCategoryBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">
+                  Programming & Bioinformatics
+                </span>
+                <h3 id="inspectorName" class="text-2xl font-bold text-[#F4F4F6] tracking-tight">Python</h3>
+              </div>
+            </div>
+
+            <!-- CV Certification / Source Context -->
+            <div class="mt-5">
+              <div class="font-mono text-[10px] tracking-[0.16em] text-[#6B7280] uppercase mb-1.5">
+                CV CREDENTIAL & DESCRIPTION
+              </div>
+              <p id="inspectorSource" class="text-sm font-medium text-[#F4F4F6] leading-relaxed">
+                Python (Level 1 for Biologists, LPU) — foundational biological data analysis & scripting.
+              </p>
+            </div>
+
+            <!-- Practical Application Summary -->
+            <div class="mt-5 pt-5 border-t border-white/[0.08]">
+              <div class="font-mono text-[10px] tracking-[0.16em] text-[#6B7280] uppercase mb-2">
+                PRACTICAL APPLICATION
+              </div>
+              <div id="inspectorUsage" class="text-xs text-[#9CA3AF] bg-white/[0.03] border border-white/[0.06] rounded-xl p-3.5 leading-relaxed">
+                Writing reproducible scripts for parsing biological sequences, handling structured datasets, and building foundational computational biology workflows.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 — PUBLICATIONS, CONFERENCES & ACADEMIC WORK ==================== -->
+    <section id="publications" class="reveal-section py-24 sm:py-32 px-4 sm:px-8 border-b border-white/[0.09] relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs text-indigo-400 font-semibold">03 // PUBLICATIONS</span>
+          <span class="w-6 h-[1px] bg-white/15"></span>
+          <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">SCHOLARLY OUTPUT & CONFERENCES</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#F4F4F6]">
+            Publications & <span class="font-serif italic font-normal text-5xl sm:text-6xl text-indigo-300">conferences.</span>
+          </h2>
+          <span class="font-mono text-xs text-[#6B7280] uppercase">03 ACADEMIC RECORDS</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Academic Book Chapter -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/[0.09] hover:border-indigo-400/40 transition group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+                  FORTHCOMING · DEC 2026
+                </span>
+                <span class="font-mono text-xs text-[#6B7280]">01</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6] group-hover:text-indigo-200 transition leading-snug">
+                Academic Book Chapter
+              </h3>
+              <div class="font-mono text-xs text-[#9CA3AF] mt-1.5">
+                Lovely Professional University (LPU)
+              </div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Currently authoring a scholarly book chapter scheduled for publication in December 2026 at Lovely Professional University.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-[#6B7280] uppercase">
+              <span>SCHOLARLY AUTHORSHIP</span>
+              <span class="text-indigo-400">DEC 2026</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Poster Presentation — IC-BIOSUSTAIN (2026) -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/[0.09] hover:border-emerald-400/40 transition group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  CONFERENCE · 2026
+                </span>
+                <span class="font-mono text-xs text-[#6B7280]">02</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6] group-hover:text-emerald-200 transition leading-snug">
+                Poster Presentation — IC-BIOSUSTAIN (2026)
+              </h3>
+              <div class="font-mono text-xs text-[#9CA3AF] mt-1.5">
+                International Conference on Bio-Sustainability
+              </div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Participated in the scientific poster presentation at the International Conference on Bio-Sustainability (IC-BIOSUSTAIN), presenting structured scientific insights to faculty and peers.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-[#6B7280] uppercase">
+              <span>SCIENTIFIC POSTER</span>
+              <span class="text-emerald-400">PRESENTED</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Peer-Reviewed Review Article -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-white/[0.09] hover:border-amber-400/40 transition group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  TARGET MILESTONE
+                </span>
+                <span class="font-mono text-xs text-[#6B7280]">03</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6] group-hover:text-amber-200 transition leading-snug">
+                Peer-Reviewed Review Article
+              </h3>
+              <div class="font-mono text-xs text-[#9CA3AF] mt-1.5">
+                Bioinformatics, Molecular Genetics, or Drug Discovery
+              </div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Planning to author and publish a critical review article in the domain of bioinformatics, molecular genetics, or drug discovery.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-[#6B7280] uppercase">
+              <span>CRITICAL REVIEW</span>
+              <span class="text-amber-400">TARGET MILESTONE</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 — HONORS & MILESTONES (SPLIT-SCREEN EDITORIAL TIMELINE) ==================== -->
+    <section id="honors" class="reveal-section py-24 sm:py-32 px-4 sm:px-8 border-b border-white/[0.09] relative">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Section Eyebrow & Heading -->
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs text-indigo-400 font-semibold">04 // HONORS & MILESTONES</span>
+          <span class="w-6 h-[1px] bg-white/15"></span>
+          <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">EXAMINATIONS, RECOGNITION & TARGET FELLOWSHIPS</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F4F4F6]">
+            Honors, exams & <span class="font-serif italic font-normal text-5xl sm:text-6xl md:text-7xl text-indigo-300">fellowships.</span>
+          </h2>
+          <span class="font-mono text-xs text-[#6B7280] uppercase">10 VERIFIED & TARGET RECORDS</span>
+        </div>
+
+        <!-- Split-Screen Timeline Container (Exact Chronological Order: 1st IX–X, 2nd 2026, 3rd 2027) -->
+        <div class="space-y-20 sm:space-y-24">
+
+          <!-- ==================== 1ST GROUP: IX–X ==================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+            
+            <!-- Left Sticky Column -->
+            <div class="lg:col-span-5 lg:pr-12">
+              <div class="lg:sticky lg:top-28">
+                <div class="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter text-[#F4F4F6] leading-none">
+                  IX–X
+                </div>
+                <div class="flex items-center gap-3 mt-4">
+                  <span class="w-8 h-[1px] bg-[#6B7280]"></span>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-[#9CA3AF] uppercase">NATIONAL CHILDREN'S SCIENCE CONGRESS</span>
+                </div>
+                <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed max-w-xs">
+                  State-Level School Representative — <span class="text-[#F4F4F6] font-medium">2 consecutive years</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Timeline Column with 1px Vertical Hairline & Circular Node -->
+            <div class="lg:col-span-7 relative pl-7 sm:pl-11 pb-10 border-l border-white/[0.14]">
+              
+              <div class="font-mono text-[11px] tracking-[0.16em] text-[#9CA3AF] uppercase">
+                CLASS IX & CLASS X • KENDRIYA VIDYALAYA, BARGARH
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-[#F4F4F6] tracking-tight mt-1.5">
+                National Children's Science Congress (NCSC)
+              </h3>
+              <p class="text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">
+                Selected two consecutive years to represent Kendriya Vidyalaya, Bargarh at the state level.
+              </p>
+
+              <!-- Interactive '+' / '−' Accordion Rows -->
+              <div class="mt-6 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+                
+                <!-- Item 1: Class IX (Expanded by default) -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="true">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#F4F4F6] w-4 text-center">−</span>
+                      <span class="text-sm sm:text-base font-semibold text-[#F4F4F6] group-hover:text-indigo-300 transition">
+                        Class IX — State-Level School Representative, National Children's Science Congress (NCSC), Durg, Chhattisgarh
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body open">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Selected to represent the school at the National Children's Science Congress (NCSC), Durg, Chhattisgarh.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          NCSC State Representative
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 2: Class X -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        Class X — State-Level School Representative (2nd Consecutive Year), National Children's Science Congress (NCSC), Bhubaneshwar, Odisha
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Selected a second consecutive year to represent the school at the National Children's Science Congress (NCSC), Bhubaneshwar, Odisha.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          2nd Consecutive Year
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Circular Timeline Node -->
+              <div aria-hidden="true" class="absolute -left-[9px] bottom-0 w-[18px] h-[18px] rounded-full bg-obsidian border border-white/30 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/85"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 2ND GROUP: 2026 ==================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+            
+            <!-- Left Sticky Column -->
+            <div class="lg:col-span-5 lg:pr-12">
+              <div class="lg:sticky lg:top-28">
+                <div class="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter text-[#F4F4F6] leading-none">
+                  2026
+                </div>
+                <div class="flex items-center gap-3 mt-4">
+                  <span class="w-8 h-[1px] bg-[#6B7280]"></span>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-[#9CA3AF] uppercase">NATIONAL EXAMINATIONS & MERIT</span>
+                </div>
+                <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed max-w-xs">
+                  National Entrance Examinations & Merit Recognition — <span class="text-[#F4F4F6] font-medium">5 key records</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Timeline Column -->
+            <div class="lg:col-span-7 relative pl-7 sm:pl-11 pb-10 border-l border-white/[0.14]">
+              
+              <div class="font-mono text-[11px] tracking-[0.16em] text-[#9CA3AF] uppercase">
+                2026 • NATIONAL COMPETITIVE EXAMS & SCHOLARSHIP
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-[#F4F4F6] tracking-tight mt-1.5">
+                National Exams & University Merit
+              </h3>
+              <p class="text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">
+                Qualified NEET-UG and CUET-UG at the national level, securing merit list placement and scholarship recognition.
+              </p>
+
+              <!-- Interactive '+' / '−' Accordion Rows (Exact CV Order) -->
+              <div class="mt-6 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+                
+                <!-- Item 1: NEET-UG Qualified (Expanded by default) -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="true">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#F4F4F6] w-4 text-center">−</span>
+                      <span class="text-sm sm:text-base font-semibold text-[#F4F4F6] group-hover:text-indigo-300 transition">
+                        NEET-UG Qualified (610 / 720 Marks)
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body open">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Demonstrated strong national-level command of Biology, Chemistry, and Physics.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          610 / 720 Marks
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 2: Re-NEET-UG 2026 -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        Re-NEET-UG 2026 (500 / 720 Marks)
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Scored 30 marks below the 2026 state cutoff.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          500 / 720 Marks
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 3: CUET-UG Qualified -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        CUET-UG Qualified — University of Delhi (DU) Seat Allocation
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Secured first-round seat allocation in Applied Life Sciences at the University of Delhi (DU).
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          DU Seat Allocation
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 4: IIT Dharwad BS-MS Biology Merit List -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        IIT Dharwad BS-MS Biology Merit List
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Shortlisted on the merit list based on CUET-UG Biology performance.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          IIT Merit List
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 5: Category A Scholarship -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        Category A Scholarship
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Awarded based on CUET-UG score.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          Merit Scholarship
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Circular Timeline Node -->
+              <div aria-hidden="true" class="absolute -left-[9px] bottom-0 w-[18px] h-[18px] rounded-full bg-obsidian border border-white/30 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/85"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 3RD GROUP: 2027 ==================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+            
+            <!-- Left Sticky Column -->
+            <div class="lg:col-span-5 lg:pr-12">
+              <div class="lg:sticky lg:top-28">
+                <div class="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter text-[#F4F4F6] leading-none">
+                  2027
+                </div>
+                <div class="flex items-center gap-3 mt-4">
+                  <span class="w-8 h-[1px] bg-[#6B7280]"></span>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-[#9CA3AF] uppercase">TARGET RESEARCH FELLOWSHIPS & EXAMS</span>
+                </div>
+                <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed max-w-xs">
+                  Target Research Fellowships & Competitive Milestones — <span class="text-[#F4F4F6] font-medium">3 target milestones</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Timeline Column -->
+            <div class="lg:col-span-7 relative pl-7 sm:pl-11 pb-10 border-l border-white/[0.14]">
+              
+              <div class="font-mono text-[11px] tracking-[0.16em] text-[#9CA3AF] uppercase">
+                TARGET MILESTONES • NATIONAL RESEARCH FELLOWSHIPS & EXAMS
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-[#F4F4F6] tracking-tight mt-1.5">
+                Target Research Fellowships & Exams
+              </h3>
+              <p class="text-sm text-[#9CA3AF] mt-1.5 leading-relaxed">
+                Pursuing premier mentored summer research fellowships and national postgraduate entrance examinations.
+              </p>
+
+              <div class="mt-6 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+                
+                <!-- Item 1: JNCASR — SRFP (Expanded by default) -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="true">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#F4F4F6] w-4 text-center">−</span>
+                      <span class="text-sm sm:text-base font-semibold text-[#F4F4F6] group-hover:text-indigo-300 transition">
+                        JNCASR — SRFP (Target — After 1st Semester)
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body open">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Jawaharlal Nehru Centre for Advanced Scientific Research Summer Research Fellowship Programme for early mentored lab and computational research.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          Mentored Research
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 2: IASC–INSA–NASI — SRFP -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        IASC–INSA–NASI — SRFP (Target Milestone)
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Joint Summer Research Fellowship Programme of IAS, INSA, and NASI.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          National Academy
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item 3: Tier-1 Research Fellowships & Exams -->
+                <div class="py-4">
+                  <button type="button" class="milestone-toggle w-full flex items-center justify-between gap-4 text-left group" aria-expanded="false">
+                    <div class="flex items-center gap-3">
+                      <span class="toggle-icon font-mono text-sm text-[#9CA3AF] group-hover:text-[#F4F4F6] w-4 text-center">+</span>
+                      <span class="text-sm sm:text-base font-medium text-[#F4F4F6]/90 group-hover:text-[#F4F4F6] transition">
+                        Tier-1 Research Fellowships & Exams (Target Milestone)
+                      </span>
+                    </div>
+                  </button>
+                  <div class="accordion-body">
+                    <div class="accordion-inner">
+                      <p class="pl-7 pt-2.5 text-sm text-[#9CA3AF] leading-relaxed">
+                        Premier national summer research fellowships (IITs, IISc, IISERs) alongside focused preparation for IIT JAM and GATE.
+                      </p>
+                      <div class="pl-7 pt-3">
+                        <span class="inline-block font-mono text-[10px] px-3 py-1 rounded-full bg-white/[0.06] text-[#F4F4F6] border border-white/15">
+                          IIT JAM & GATE
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Circular Timeline Node -->
+              <div aria-hidden="true" class="absolute -left-[9px] bottom-0 w-[18px] h-[18px] rounded-full bg-obsidian border border-white/30 flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/85"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 — EDUCATION & ACADEMIC PATHWAY ==================== -->
+    <section id="education" class="reveal-section py-24 sm:py-32 px-4 sm:px-8 border-b border-white/[0.09]">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs text-indigo-400 font-semibold">05 // EDUCATION</span>
+          <span class="w-6 h-[1px] bg-white/15"></span>
+          <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">ACADEMIC TRAJECTORY</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#F4F4F6] mb-12">
+          Education & <span class="font-serif italic font-normal text-5xl sm:text-6xl text-indigo-300">academic pathway.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+          
+          <!-- Stage 1: Previous Schooling -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-white/[0.06] text-[#9CA3AF] border border-white/10">
+                  PREVIOUS SCHOOLING
+                </span>
+                <span class="font-mono text-xs text-[#6B7280]">01</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6]">Kendriya Vidyalaya, Bargarh</h3>
+              <div class="font-mono text-xs text-[#9CA3AF] mt-1.5">Bargarh, Odisha</div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Completed secondary and senior secondary science schooling with dual state-level representation at the National Children's Science Congress (NCSC).
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] font-mono text-[10px] text-[#6B7280] uppercase">
+              FOUNDATION STAGE
+            </div>
+          </div>
+
+          <!-- Stage 2: Current Pursuing -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border border-indigo-400/40 shadow-[0_0_40px_rgba(99,102,241,0.12)] relative">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-wider bg-[#F4F4F6] text-obsidian">
+                  CURRENT PURSUING
+                </span>
+                <span class="font-mono text-xs text-indigo-400">02</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6]">B.Sc. (Hons.) in Biotechnology</h3>
+              <div class="font-mono text-xs text-indigo-300 mt-1.5">Lovely Professional University (LPU), Phagwara, Punjab</div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Core Focus: Bioinformatics, Molecular Biology, Genetics, and Drug Discovery.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-[10px] text-emerald-400 uppercase flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>ACTIVE UNDERGRADUATE RESEARCH</span>
+            </div>
+          </div>
+
+          <!-- Stage 3: Future Target -->
+          <div class="glass-card rounded-3xl p-7 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-violet-500/15 text-violet-300 border border-violet-400/30">
+                  FUTURE TARGET
+                </span>
+                <span class="font-mono text-xs text-[#6B7280]">03</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#F4F4F6]">M.Sc. / M.Tech. in Bioinformatics or Ph.D. in Molecular Biology & Genetics</h3>
+              <div class="font-mono text-xs text-violet-300 mt-1.5">IITs / IISc / International Research Universities</div>
+              <p class="mt-4 text-sm text-[#9CA3AF] leading-relaxed">
+                Long-term academic goal focused on computational biology and translational life-science research.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] font-mono text-[10px] text-[#6B7280] uppercase">
+              DOCTORAL & POSTGRADUATE HORIZON
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 — CONTACT & CV DECLARATION FOOTER ==================== -->
+    <footer id="contact" class="reveal-section py-24 sm:py-28 px-4 sm:px-8 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-mono text-xs text-indigo-400 font-semibold">06 // CONTACT</span>
+          <span class="w-6 h-[1px] bg-white/15"></span>
+          <span class="font-mono text-xs tracking-[0.2em] text-[#9CA3AF] uppercase">GET IN TOUCH</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 class="text-4xl sm:text-6xl font-bold tracking-tight text-[#F4F4F6] leading-[1.05]">
+              Let's connect for <span class="font-serif italic font-normal text-5xl sm:text-7xl text-indigo-300">research & fellowships.</span>
+            </h2>
+            <p class="mt-4 text-[#9CA3AF] text-base max-w-xl leading-relaxed">
+              Open to summer research fellowship mentorships, computational biology collaborations, and academic correspondence.
+            </p>
+          </div>
+          <div class="font-mono text-xs text-[#9CA3AF] flex items-center gap-2 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <span>Phagwara, Punjab, India</span>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          
+          <!-- Email Card -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase">EMAIL</div>
+              <a href="mailto:sushant55155@gmail.com" class="block mt-1.5 font-mono text-xs sm:text-sm font-semibold text-[#F4F4F6] hover:text-indigo-300 transition break-all">
+                sushant55155@gmail.com
+              </a>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
+              <a href="mailto:sushant55155@gmail.com" class="px-3 py-1.5 rounded-lg bg-[#F4F4F6] text-obsidian font-mono text-[11px] font-semibold hover:bg-zinc-200 transition">
+                Email
+              </a>
+              <button type="button" data-copy="sushant55155@gmail.com" class="copy-btn px-3 py-1.5 rounded-lg bg-white/[0.05] text-[#9CA3AF] border border-white/10 hover:border-white/25 font-mono text-[11px] transition">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase">PHONE</div>
+              <a href="tel:+917326815605" class="block mt-1.5 font-mono text-xs sm:text-sm font-semibold text-[#F4F4F6] hover:text-emerald-300 transition">
+                +91 7326815605
+              </a>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
+              <a href="tel:+917326815605" class="px-3 py-1.5 rounded-lg bg-[#F4F4F6] text-obsidian font-mono text-[11px] font-semibold hover:bg-zinc-200 transition">
+                Call
+              </a>
+              <button type="button" data-copy="+91 7326815605" class="copy-btn px-3 py-1.5 rounded-lg bg-white/[0.05] text-[#9CA3AF] border border-white/10 hover:border-white/25 font-mono text-[11px] transition">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase">LINKEDIN</div>
+              <a href="https://linkedin.com/in/sushant-meher" target="_blank" rel="noopener noreferrer" class="block mt-1.5 font-mono text-xs sm:text-sm font-semibold text-[#F4F4F6] hover:text-sky-300 transition break-all">
+                linkedin.com/in/sushant-meher
+              </a>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
+              <a href="https://linkedin.com/in/sushant-meher" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 font-mono text-[11px] font-semibold transition">
+                Profile ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub Card -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase">GITHUB</div>
+              <a href="https://github.com/sushant55155-prog" target="_blank" rel="noopener noreferrer" class="block mt-1.5 font-mono text-xs sm:text-sm font-semibold text-[#F4F4F6] hover:text-violet-300 transition break-all">
+                github.com/sushant55155-prog
+              </a>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
+              <a href="https://github.com/sushant55155-prog" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-violet-500/15 text-violet-300 border border-violet-400/30 hover:bg-violet-500/25 font-mono text-[11px] font-semibold transition">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.18em] text-[#6B7280] uppercase">LOCATION</div>
+              <div class="mt-1.5 font-mono text-xs sm:text-sm font-semibold text-[#F4F4F6]">
+                Phagwara, Punjab, India
+              </div>
+            </div>
+            <div class="pt-2 border-t border-white/[0.06] font-mono text-[10px] text-[#9CA3AF]">
+              Lovely Professional University
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CV Declaration & Editorial Footer -->
+        <div class="mt-16 pt-8 border-t border-white/[0.09] flex flex-col gap-4">
+          <p class="font-mono text-[11px] text-[#6B7280] leading-relaxed">
+            Declaration: I hereby declare that the information furnished above is true and accurate to the best of my knowledge and belief, with future fellowships and degrees clearly marked as target milestones. — Place: Phagwara, Punjab.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-[#9CA3AF]">
+            <span>Sushant Meher · B.Sc. (Hons.) Biotechnology, Lovely Professional University</span>
+            <span class="text-[#6B7280]">© 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-[#16161C] border border-white/15 shadow-2xl flex items-center gap-3 text-xs font-medium text-[#F4F4F6]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    /**
+     * 1. PERIODIC TABLE OF MY STACK DATA (Exact 15 CV Competencies across 4 Families)
+     * Positioned in an authentic 7-column staggered periodic table layout
+     */
+    const STACK_ELEMENTS = [
+      // Row 1 (Raised outer columns 1 and 7)
+      {
+        num: '01', symbol: 'Py', name: 'Python', category: 'Programming & Bioinformatics', row: 1, col: 1,
+        source: 'Python (Level 1 for Biologists, LPU) — foundational biological data analysis.',
+        usage: 'Writing reproducible scripts for parsing biological sequences, handling structured datasets, and building foundational computational biology workflows.'
+      },
+      {
+        num: '02', symbol: 'Rp', name: 'R Programming', category: 'Programming & Bioinformatics', row: 1, col: 7,
+        source: 'R Programming (Level 1 for Biologists, LPU) — statistical & biological data analysis.',
+        usage: 'Statistical hypothesis testing, biostatistical visualization, and exploratory analysis of biological datasets.'
+      },
+
+      // Row 2 (Shoulder columns 1, 2 and 6, 7)
+      {
+        num: '03', symbol: 'Bd', name: 'Biological Data Analysis', category: 'Programming & Bioinformatics', row: 2, col: 1,
+        source: 'Foundational biological data analysis — Programming & Bioinformatics competency.',
+        usage: 'Cleaning, structuring, and interpreting experimental and sequence-level life-science data.'
+      },
+      {
+        num: '04', symbol: 'Bt', name: 'Biotechnology', category: 'Core Domain Knowledge', row: 2, col: 2,
+        source: 'Core Domain Knowledge — B.Sc. (Hons.) Biotechnology curriculum at LPU.',
+        usage: 'Applying cellular and biomolecular principles toward translational life-science research and bio-sustainability.'
+      },
+      {
+        num: '05', symbol: 'Bc', name: 'Biochemistry', category: 'Core Domain Knowledge', row: 2, col: 6,
+        source: 'Core Domain Knowledge — Biomolecules, enzymology & metabolic pathways.',
+        usage: 'Understanding macromolecular interactions, enzyme kinetics, and biochemical energetics.'
+      },
+      {
+        num: '06', symbol: 'Mb', name: 'Microbiology', category: 'Core Domain Knowledge', row: 2, col: 7,
+        source: 'Core Domain Knowledge — Microbial systems, physiology & laboratory fundamentals.',
+        usage: 'Applying aseptic techniques, microbial characterization, and bio-sustainability insights.'
+      },
+
+      // Row 3 (Full 7-column middle bridge)
+      {
+        num: '07', symbol: 'Cb', name: 'Cell Biology', category: 'Core Domain Knowledge', row: 3, col: 1,
+        source: 'Core Domain Knowledge — Cellular architecture, signaling & organelle function.',
+        usage: 'Mapping eukaryotic and prokaryotic cellular organization, membrane transport, and intracellular signaling.'
+      },
+      {
+        num: '08', symbol: 'Bi', name: 'Bioinformatics', category: 'Core Domain Knowledge', row: 3, col: 2,
+        source: 'Core Domain Knowledge — Sequence analysis, computational biology & structural insights.',
+        usage: 'Integrating computational algorithms with molecular biology and genetics to investigate biological systems.'
+      },
+      {
+        num: '09', symbol: 'Sp', name: 'Scientific Poster Presentation', category: 'Academic & Professional', row: 3, col: 3,
+        source: 'Academic & Professional — Scientific poster presentation at IC-BIOSUSTAIN 2026.',
+        usage: 'Synthesizing and defending structured scientific insights before conference faculty and research peers.'
+      },
+      {
+        num: '10', symbol: 'Sw', name: 'Scientific Writing', category: 'Academic & Professional', row: 3, col: 4,
+        source: 'Academic & Professional — Academic Book Chapter (Dec 2026) & Review Article.',
+        usage: 'Drafting rigorous academic manuscripts, literature syntheses, and scholarly book chapters at LPU.'
+      },
+      {
+        num: '11', symbol: 'Ap', name: 'Analytical Problem-Solving', category: 'Academic & Professional', row: 3, col: 5,
+        source: 'Academic & Professional — Quantitative & conceptual scientific reasoning.',
+        usage: 'Deconstructing complex biological and exam problems for IIT JAM, GATE, and research design.'
+      },
+      {
+        num: '12', symbol: 'Sc', name: 'Science Communication', category: 'Academic & Professional', row: 3, col: 6,
+        source: 'Academic & Professional — Clear dissemination of scientific concepts across academic forums.',
+        usage: 'Translating technical bioinformatics and biotechnology findings for interdisciplinary audiences.'
+      },
+      {
+        num: '13', symbol: 'Qc', name: 'Quantum Computing', category: 'Workshops & Platforms', row: 3, col: 7,
+        source: 'Workshop on Quantum Computing by qBraid in association with Lovely Professional University (LPU).',
+        usage: 'Exploring quantum computing fundamentals and next-generation computational paradigms for molecular simulation.'
+      },
+
+      // Row 4 (Centered base row cols 3 and 5)
+      {
+        num: '14', symbol: 'Gh', name: 'GitHub', category: 'Workshops & Platforms', row: 4, col: 3,
+        source: 'Developer & Research Profile — github.com/sushant55155-prog',
+        usage: 'Hosting bioinformatics scripts, computational biology notebooks, and reproducible code repositories.'
+      },
+      {
+        num: '15', symbol: 'Li', name: 'LinkedIn', category: 'Workshops & Platforms', row: 4, col: 5,
+        source: 'Academic & Research Network — linkedin.com/in/sushant-meher',
+        usage: 'Connecting with faculty mentors, research labs, and life-science fellowship communities.'
+      }
+    ];
+
+    /**
+     * Category Color Tokens matching dark editorial glow aesthetics
+     */
+    const CATEGORY_STYLES = {
+      'Programming & Bioinformatics': {
+        border: 'border-sky-400/35',
+        bg: 'bg-sky-500/[0.06]',
+        text: 'text-sky-300',
+        dot: 'bg-sky-400',
+        glow: 'rgba(56, 189, 248, 0.35)',
+        hexBorder: 'rgba(56, 189, 248, 0.75)',
+        badgeBg: 'bg-sky-500/15 border-sky-400/30 text-sky-300'
+      },
+      'Core Domain Knowledge': {
+        border: 'border-emerald-400/35',
+        bg: 'bg-emerald-500/[0.06]',
+        text: 'text-emerald-300',
+        dot: 'bg-emerald-400',
+        glow: 'rgba(52, 211, 153, 0.35)',
+        hexBorder: 'rgba(52, 211, 153, 0.75)',
+        badgeBg: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300'
+      },
+      'Academic & Professional': {
+        border: 'border-amber-400/35',
+        bg: 'bg-amber-500/[0.06]',
+        text: 'text-amber-300',
+        dot: 'bg-amber-400',
+        glow: 'rgba(251, 191, 36, 0.35)',
+        hexBorder: 'rgba(251, 191, 36, 0.75)',
+        badgeBg: 'bg-amber-500/15 border-amber-400/30 text-amber-300'
+      },
+      'Workshops & Platforms': {
+        border: 'border-violet-400/35',
+        bg: 'bg-violet-500/[0.06]',
+        text: 'text-violet-300',
+        dot: 'bg-violet-400',
+        glow: 'rgba(167, 139, 250, 0.35)',
+        hexBorder: 'rgba(167, 139, 250, 0.75)',
+        badgeBg: 'bg-violet-500/15 border-violet-400/30 text-violet-300'
+      }
+    };
+
+    let selectedElement = STACK_ELEMENTS[0];
+    let activeCategory = 'all';
+
+    /**
+     * Render Periodic Table Tiles into staggered 7x4 grid
+     */
+    function renderPeriodicTable() {
+      const grid = document.getElementById('periodicTableGrid');
+      grid.innerHTML = '';
+
+      STACK_ELEMENTS.forEach((el) => {
+        const style = CATEGORY_STYLES[el.category];
+        const isSelected = selectedElement.num === el.num;
+        const isDimmed = activeCategory !== 'all' && el.category !== activeCategory;
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.style.gridRow = el.row;
+        tile.style.gridColumn = el.col;
+        tile.style.setProperty('--tile-glow', style.glow);
+        tile.style.setProperty('--tile-border', style.hexBorder);
+
+        tile.className = `element-tile text-left rounded-xl p-2.5 h-[88px] flex flex-col justify-between border ${style.border} ${style.bg} backdrop-blur-md cursor-pointer ${
+          isSelected ? 'active-tile' : ''
+        } ${isDimmed ? 'dimmed' : ''}`;
+
+        tile.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-[9px] ${style.text} opacity-85">${el.num}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${style.dot} opacity-80"></span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold text-[#F4F4F6] tracking-tight leading-none">${el.symbol}</div>
+            <div class="text-[10px] font-medium text-[#9CA3AF] truncate mt-1">${el.name}</div>
+          </div>
+        `;
+
+        tile.addEventListener('mouseenter', () => selectElement(el));
+        tile.addEventListener('click', () => selectElement(el));
+
+        grid.appendChild(tile);
+      });
+    }
+
+    /**
+     * Update Live Element Inspector Panel
+     */
+    function selectElement(el) {
+      selectedElement = el;
+      const style = CATEGORY_STYLES[el.category];
+
+      document.getElementById('inspectorAtomicTag').textContent = `ATOMIC NO. ${el.num}`;
+      document.getElementById('inspectorNum').textContent = el.num;
+      document.getElementById('inspectorNum').className = `font-mono text-[10px] ${style.text}`;
+      document.getElementById('inspectorSymbol').textContent = el.symbol;
+      document.getElementById('inspectorName').textContent = el.name;
+      document.getElementById('inspectorSource').textContent = el.source;
+      document.getElementById('inspectorUsage').textContent = el.usage;
+
+      const tileBox = document.getElementById('inspectorTileBox');
+      tileBox.className = `w-20 h-20 rounded-2xl ${style.bg} border ${style.border} flex flex-col justify-between p-2.5 transition-all shrink-0`;
+      tileBox.style.boxShadow = `0 0 28px -4px ${style.glow}`;
+
+      const badge = document.getElementById('inspectorCategoryBadge');
+      badge.textContent = el.category;
+      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border mb-1.5 ${style.badgeBg}`;
+
+      renderPeriodicTable();
+    }
+
+    /**
+     * Category Filter Pills Logic
+     */
+    document.querySelectorAll('.cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+
+        document.querySelectorAll('.cat-pill').forEach((pill) => {
+          if (pill === btn) {
+            pill.classList.remove('bg-[#111115]', 'text-[#9CA3AF]', 'border', 'border-white/[0.09]');
+            pill.classList.add('bg-[#F4F4F6]', 'text-obsidian', 'font-semibold');
+          } else {
+            pill.classList.remove('bg-[#F4F4F6]', 'text-obsidian', 'font-semibold');
+            pill.classList.add('bg-[#111115]', 'text-[#9CA3AF]', 'border', 'border-white/[0.09]');
+          }
+        });
+
+        if (activeCategory !== 'all' && selectedElement.category !== activeCategory) {
+          const firstMatch = STACK_ELEMENTS.find((item) => item.category === activeCategory);
+          if (firstMatch) {
+            selectedElement = firstMatch;
+            selectElement(firstMatch);
+            return;
+          }
+        }
+
+        renderPeriodicTable();
+      });
+    });
+
+    /**
+     * 2. 'WHAT I FOCUS ON' Interactive 4-Domain Selector
+     */
+    const FOCUS_DESCRIPTIONS = {
+      bioinformatics: 'Certified in Python (Level 1 for Biologists, LPU) and R Programming (Level 1 for Biologists, LPU) for foundational biological data analysis, sequence insights, and computational biology pipelines.',
+      molbio: 'Core undergraduate specialization in B.Sc. (Hons.) Biotechnology at Lovely Professional University, studying cellular architecture, gene regulation, biochemistry, and translational life-science research.',
+      genetics: 'Investigating molecular genetics, inheritance mechanisms, and genomic organization with the long-term objective of pursuing a Ph.D. in Molecular Biology and Genetics.',
+      drug: 'Exploring computational and molecular approaches to therapeutic target discovery, structure-based screening, and rational drug design.'
+    };
+
+    document.querySelectorAll('.focus-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.focus;
+        document.querySelectorAll('.focus-tab').forEach((t) => {
+          if (t === tab) {
+            t.className = 'focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#F4F4F6] text-obsidian transition';
+          } else {
+            t.className = 'focus-tab text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.04] text-[#9CA3AF] border border-white/[0.09] hover:text-[#F4F4F6] transition';
+          }
+        });
+        document.getElementById('focusContent').innerHTML = `
+          <p class="text-sm text-[#F4F4F6]/90 leading-relaxed">${FOCUS_DESCRIPTIONS[key]}</p>
+        `;
+      });
+    });
+
+    /**
+     * 2B. Split-Screen Editorial Timeline Expandable '+' / '−' Accordion Rows
+     */
+    document.querySelectorAll('.milestone-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.toggle-icon');
+        const titleSpan = btn.querySelector('span:nth-child(2)');
+
+        if (isExpanded) {
+          btn.setAttribute('aria-expanded', 'false');
+          body.classList.remove('open');
+          icon.textContent = '+';
+          icon.classList.remove('text-[#F4F4F6]');
+          icon.classList.add('text-[#9CA3AF]');
+          titleSpan.classList.remove('font-semibold', 'text-[#F4F4F6]');
+          titleSpan.classList.add('font-medium', 'text-[#F4F4F6]/90');
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          body.classList.add('open');
+          icon.innerHTML = '−';
+          icon.classList.remove('text-[#9CA3AF]');
+          icon.classList.add('text-[#F4F4F6]');
+          titleSpan.classList.remove('font-medium', 'text-[#F4F4F6]/90');
+          titleSpan.classList.add('font-semibold', 'text-[#F4F4F6]');
+        }
+      });
+    });
+
+    /**
+     * 3. 3D Interactive Hanging Lanyard ID Badge Tilt + Specular Sheen
+     */
+    const idBadgeCard = document.getElementById('idBadgeCard');
+    const idBadgeSheen = document.getElementById('idBadgeSheen');
+
+    if (idBadgeCard) {
+      idBadgeCard.addEventListener('mousemove', (e) => {
+        const rect = idBadgeCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -14;
+        const rotateY = ((x - centerX) / centerX) * 14;
+
+        idBadgeCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.03)`;
+        idBadgeSheen.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+        idBadgeSheen.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+      });
+
+      idBadgeCard.addEventListener('mouseleave', () => {
+        idBadgeCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    }
+
+    /**
+     * 4. One-Click Copy Buttons (Using document.execCommand('copy') for iframe compatibility)
+     */
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const textToCopy = btn.dataset.copy;
+        const tempInput = document.createElement('textarea');
+        tempInput.value = textToCopy;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied to clipboard: ' + textToCopy);
+        } catch (err) {
+          showToast(textToCopy);
+        }
+        document.body.removeChild(tempInput);
+      });
+    });
+
+    /**
+     * 5. Scroll-Spy for Floating Top Pill Navbar
+     */
+    const sections = ['about', 'stack', 'publications', 'honors', 'education', 'contact'];
+    const navPills = document.querySelectorAll('.nav-pill');
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 220;
+      let currentId = '';
+
+      sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && scrollPos >= sec.offsetTop) {
+          currentId = id;
+        }
+      });
+
+      navPills.forEach((pill) => {
+        if (pill.dataset.nav === currentId) {
+          pill.classList.add('bg-[#F4F4F6]', 'text-obsidian', 'font-semibold');
+          pill.classList.remove('text-[#9CA3AF]', 'hover:text-[#F4F4F6]');
+        } else {
+          pill.classList.remove('bg-[#F4F4F6]', 'text-obsidian', 'font-semibold');
+          pill.classList.add('text-[#9CA3AF]', 'hover:text-[#F4F4F6]');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    /**
+     * 6. Subtle Scroll-Reveal Animations via IntersectionObserver
+     */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
+
+    /**
+     * Toast Helper
+     */
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // Initialize Periodic Table & Scroll Spy on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectElement(STACK_ELEMENTS[0]);
+      updateActiveNav();
+    });
+  </script>
+</body>
+</html>
